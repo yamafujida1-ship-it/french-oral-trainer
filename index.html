@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>French Oral Trainer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">フランス語インテンシブ 口頭試験</p>
+        <h1>French Oral Trainer</h1>
+      </div>
+      <button class="ghost-button small" id="resetWeakBtn" title="苦手リストをリセット">苦手リセット</button>
+    </header>
+
+    <nav class="tabs" aria-label="練習モード">
+      <button class="tab active" data-tab="words">単語</button>
+      <button class="tab" data-tab="answers">前半</button>
+      <button class="tab" data-tab="questions">後半</button>
+      <button class="tab" data-tab="numbers">数字</button>
+      <button class="tab" data-tab="exam">本番</button>
+      <button class="tab" data-tab="weak">苦手</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="wordsPanel">
+        <div class="panel-head">
+          <div>
+            <h2>単語インプット</h2>
+            <p>フランス語だけ／日本語だけ／両方を切り替えて反復。</p>
+          </div>
+          <div class="mode-buttons" aria-label="表示切り替え">
+            <button class="chip active" data-word-view="fr">FRだけ</button>
+            <button class="chip" data-word-view="ja">JAだけ</button>
+            <button class="chip" data-word-view="both">両方</button>
+            <button class="chip" id="swapWordOrderBtn">入れ替え</button>
+          </div>
+        </div>
+        <div class="category-row" id="wordCategories"></div>
+        <article class="study-card word-card">
+          <div class="card-meta" id="wordMeta">カテゴリ</div>
+          <div class="prompt-main" id="wordPrimary">---</div>
+          <div class="prompt-sub hidden" id="wordSecondary">---</div>
+          <div class="card-actions">
+            <button class="primary" id="wordRevealBtn">答えを見る</button>
+            <button id="wordSpeakBtn">🔊 FR</button>
+            <button id="wordWeakBtn">苦手</button>
+            <button id="wordNextBtn">次へ</button>
+            <button id="wordRandomBtn">ランダム</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="answersPanel">
+        <div class="panel-head">
+          <div>
+            <h2>前半：フランス語質問 → フランス語で答える</h2>
+            <p>先生の質問を聞いて、自分の回答を3秒以内に言う練習。</p>
+          </div>
+          <label class="switch-line"><input type="checkbox" id="hideFrQuestionToggle"> リスニング用に質問文を隠す</label>
+        </div>
+        <article class="study-card">
+          <div class="card-meta" id="answerCount">1 / 18</div>
+          <div class="prompt-main" id="answerQuestionFr">---</div>
+          <div class="prompt-sub" id="answerQuestionJa">---</div>
+          <div class="answer-box hidden" id="answerBox">
+            <p class="label">自分用回答</p>
+            <p id="answerFr">---</p>
+            <p class="answer-ja" id="answerJa">---</p>
+          </div>
+          <details class="edit-area">
+            <summary>自分用回答を編集</summary>
+            <textarea id="customAnswerInput" rows="3"></textarea>
+            <button id="saveCustomAnswerBtn">保存</button>
+          </details>
+          <div class="card-actions">
+            <button id="answerSpeakQuestionBtn">🔊 質問</button>
+            <button id="answerSpeakAnswerBtn">🔊 回答</button>
+            <button class="primary" id="answerRevealBtn">答えを見る</button>
+            <button id="answerWeakBtn">苦手</button>
+            <button id="answerPrevBtn">戻る</button>
+            <button id="answerNextBtn">次へ</button>
+            <button id="answerRandomBtn">ランダム</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="questionsPanel">
+        <div class="panel-head">
+          <div>
+            <h2>後半：日本語質問 → フランス語質問に直す</h2>
+            <p>「あなたは何歳ですか？」を “Vous avez quel âge ?” に変換。</p>
+          </div>
+        </div>
+        <article class="study-card">
+          <div class="card-meta" id="questionCount">1 / 18</div>
+          <div class="prompt-main" id="questionJa">---</div>
+          <div class="answer-box hidden" id="questionAnswerBox">
+            <p class="label">フランス語の質問文</p>
+            <p id="questionFr">---</p>
+            <p class="answer-ja" id="questionHint">---</p>
+          </div>
+          <div class="card-actions">
+            <button id="questionSpeakBtn">🔊 FR</button>
+            <button class="primary" id="questionRevealBtn">答えを見る</button>
+            <button id="questionWeakBtn">苦手</button>
+            <button id="questionPrevBtn">戻る</button>
+            <button id="questionNextBtn">次へ</button>
+            <button id="questionRandomBtn">ランダム</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="numbersPanel">
+        <div class="panel-head">
+          <div>
+            <h2>数字 0〜69</h2>
+            <p>本番で固まりやすいので、ここだけ独立練習。</p>
+          </div>
+        </div>
+        <article class="study-card number-card">
+          <div class="card-meta">Quel est ce numéro ?</div>
+          <div class="number-display" id="numberPrompt">23</div>
+          <div class="answer-box hidden" id="numberAnswerBox">
+            <p class="label">読み方</p>
+            <p id="numberFr">vingt-trois</p>
+          </div>
+          <div class="range-row">
+            <label>範囲: <input type="number" id="numMin" min="0" max="69" value="0"></label>
+            <span>〜</span>
+            <label><input type="number" id="numMax" min="0" max="69" value="69"></label>
+          </div>
+          <div class="card-actions">
+            <button id="numberSpeakBtn">🔊 数字</button>
+            <button class="primary" id="numberRevealBtn">答えを見る</button>
+            <button id="numberNewBtn">ランダム</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="examPanel">
+        <div class="panel-head">
+          <div>
+            <h2>本番モード</h2>
+            <p>前半・後半・単語・数字をランダムで混ぜる。最後は文字を見ずに音声だけで。</p>
+          </div>
+          <label class="switch-line"><input type="checkbox" id="examHideTextToggle" checked> 問題文を隠す</label>
+        </div>
+        <article class="study-card">
+          <div class="card-meta" id="examModeLabel">---</div>
+          <div class="prompt-main" id="examPrompt">🔊 音声を聞く</div>
+          <div class="prompt-sub" id="examInstruction">---</div>
+          <div class="answer-box hidden" id="examAnswerBox">
+            <p class="label">確認</p>
+            <p id="examAnswerMain">---</p>
+            <p class="answer-ja" id="examAnswerSub">---</p>
+          </div>
+          <div class="card-actions">
+            <button id="examSpeakBtn">🔊 音声</button>
+            <button class="primary" id="examRevealBtn">答えを見る</button>
+            <button id="examWeakBtn">苦手</button>
+            <button id="examNextBtn">次へ</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel" id="weakPanel">
+        <div class="panel-head">
+          <div>
+            <h2>苦手だけ練習</h2>
+            <p>「苦手」を押した問題だけを集める。ブラウザに保存されます。</p>
+          </div>
+        </div>
+        <div id="weakList" class="weak-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
