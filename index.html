@@ -4,7 +4,259 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>French Oral Trainer</title>
-  <link rel="stylesheet" href="style.css" />
+  <!-- Single-file version: CSS and JS are embedded, so GitHub Pages only needs this index.html. -->
+  <style>
+:root {
+  --bg: #f4f1eb;
+  --paper: #fffdf8;
+  --ink: #161616;
+  --muted: #6a655f;
+  --line: #ded7cb;
+  --accent: #111111;
+  --accent-soft: #ebe7df;
+  --danger: #8a2d22;
+  --shadow: 0 18px 50px rgba(23, 20, 16, 0.12);
+  --radius: 24px;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top left, #fff, var(--bg) 48%, #ebe3d7 100%);
+  min-height: 100vh;
+}
+
+button, input, textarea { font: inherit; }
+button {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 11px 15px;
+  cursor: pointer;
+  transition: transform .08s ease, background .15s ease, border-color .15s ease;
+}
+button:hover { background: #f5f0e8; }
+button:active { transform: scale(0.98); }
+button.primary {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+button.primary:hover { background: #333; }
+button.small { padding: 8px 12px; font-size: 13px; }
+.ghost-button { background: transparent; }
+
+.app-shell {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+.app-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: .06em;
+}
+h1 { margin: 0; font-size: clamp(28px, 4vw, 46px); line-height: 1; }
+h2 { margin: 0 0 6px; font-size: 22px; }
+p { margin: 0; }
+
+.tabs {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0 14px;
+  backdrop-filter: blur(12px);
+}
+.tab {
+  flex: 0 0 auto;
+  background: rgba(255, 253, 248, .76);
+}
+.tab.active {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+.panel-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 18px 0;
+}
+.panel-head p { color: var(--muted); line-height: 1.6; }
+.mode-buttons, .category-row, .card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.category-row { margin: 14px 0; }
+.chip {
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.chip.active {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.switch-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.study-card {
+  background: rgba(255, 253, 248, .92);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(20px, 4vw, 38px);
+  min-height: 410px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+.card-meta {
+  display: inline-flex;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.prompt-main {
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 750;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.prompt-sub {
+  color: var(--muted);
+  font-size: clamp(18px, 3vw, 26px);
+  line-height: 1.45;
+}
+.hidden { display: none !important; }
+.answer-box {
+  border-left: 4px solid var(--ink);
+  background: #f7f3eb;
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.answer-box .label {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.answer-box p:nth-child(2) {
+  font-size: clamp(23px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.answer-ja {
+  color: var(--muted);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.edit-area {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.edit-area summary { cursor: pointer; color: var(--muted); }
+textarea {
+  width: 100%;
+  margin: 12px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  background: #fff;
+}
+.number-display {
+  font-size: clamp(92px, 20vw, 180px);
+  line-height: .9;
+  font-weight: 820;
+  letter-spacing: -.07em;
+}
+.range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+}
+.range-row input {
+  width: 74px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+  background: white;
+}
+.weak-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.weak-item {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 16px;
+}
+.weak-item .kind {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.weak-item .main {
+  font-weight: 700;
+  font-size: 19px;
+  line-height: 1.35;
+}
+.weak-item .sub {
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.empty-state {
+  border: 1px dashed var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  color: var(--muted);
+  background: rgba(255,253,248,.6);
+}
+
+@media (max-width: 720px) {
+  .app-shell { padding: 22px 14px 42px; }
+  .app-header { align-items: center; }
+  .panel-head { flex-direction: column; }
+  .study-card { min-height: 470px; }
+  .card-actions button { flex: 1 1 auto; }
+  .mode-buttons { width: 100%; }
+  .mode-buttons button { flex: 1; }
+}
+
+  </style>
 </head>
 <body>
   <div class="app-shell">
@@ -179,6 +431,426 @@
     </main>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+const wordData = [
+  // 国籍・言語
+  { id: 'w_nat_ja_m', category: '国籍・言語', ja: '日本人（男性）', fr: 'japonais' },
+  { id: 'w_nat_ja_f', category: '国籍・言語', ja: '日本人（女性）', fr: 'japonaise' },
+  { id: 'w_nat_fr_m', category: '国籍・言語', ja: 'フランス人（男性）', fr: 'français' },
+  { id: 'w_nat_fr_f', category: '国籍・言語', ja: 'フランス人（女性）', fr: 'française' },
+  { id: 'w_nat_cn_m', category: '国籍・言語', ja: '中国人（男性）', fr: 'chinois' },
+  { id: 'w_nat_cn_f', category: '国籍・言語', ja: '中国人（女性）', fr: 'chinoise' },
+  { id: 'w_nat_kr_m', category: '国籍・言語', ja: '韓国人（男性）', fr: 'coréen' },
+  { id: 'w_nat_kr_f', category: '国籍・言語', ja: '韓国人（女性）', fr: 'coréenne' },
+  { id: 'w_lang_jp', category: '国籍・言語', ja: '日本語', fr: 'japonais' },
+  { id: 'w_lang_fr', category: '国籍・言語', ja: 'フランス語', fr: 'français' },
+  { id: 'w_lang_en', category: '国籍・言語', ja: '英語', fr: 'anglais' },
+  { id: 'w_lang_cn', category: '国籍・言語', ja: '中国語', fr: 'chinois' },
+  { id: 'w_lang_kr', category: '国籍・言語', ja: '韓国語', fr: 'coréen' },
+
+  // 曜日
+  { id: 'w_day_monday', category: '曜日', ja: '月曜日', fr: 'lundi' },
+  { id: 'w_day_tuesday', category: '曜日', ja: '火曜日', fr: 'mardi' },
+  { id: 'w_day_wednesday', category: '曜日', ja: '水曜日', fr: 'mercredi' },
+  { id: 'w_day_thursday', category: '曜日', ja: '木曜日', fr: 'jeudi' },
+  { id: 'w_day_friday', category: '曜日', ja: '金曜日', fr: 'vendredi' },
+  { id: 'w_day_saturday', category: '曜日', ja: '土曜日', fr: 'samedi' },
+  { id: 'w_day_sunday', category: '曜日', ja: '日曜日', fr: 'dimanche' },
+  { id: 'w_day_today', category: '曜日', ja: '今日', fr: 'aujourd’hui' },
+
+  // 持ち物
+  { id: 'w_obj_computer', category: '持ち物', ja: 'パソコン', fr: 'un ordinateur' },
+  { id: 'w_obj_smartphone', category: '持ち物', ja: 'スマホ', fr: 'un smartphone' },
+  { id: 'w_obj_phone', category: '持ち物', ja: '携帯電話', fr: 'un portable' },
+  { id: 'w_obj_tablet', category: '持ち物', ja: 'タブレット', fr: 'une tablette' },
+  { id: 'w_obj_earphones', category: '持ち物', ja: 'イヤホン', fr: 'des écouteurs' },
+  { id: 'w_obj_glasses', category: '持ち物', ja: 'メガネ', fr: 'des lunettes' },
+  { id: 'w_obj_bag', category: '持ち物', ja: 'かばん', fr: 'un sac' },
+  { id: 'w_obj_watch', category: '持ち物', ja: '時計', fr: 'une montre' },
+
+  // 教室
+  { id: 'w_cls_pen', category: '教室のもの', ja: 'ペン', fr: 'un stylo' },
+  { id: 'w_cls_pencil', category: '教室のもの', ja: '鉛筆', fr: 'un crayon' },
+  { id: 'w_cls_eraser', category: '教室のもの', ja: '消しゴム', fr: 'une gomme' },
+  { id: 'w_cls_notebook', category: '教室のもの', ja: 'ノート', fr: 'un cahier' },
+  { id: 'w_cls_book', category: '教室のもの', ja: '本', fr: 'un livre' },
+  { id: 'w_cls_table', category: '教室のもの', ja: '机', fr: 'une table' },
+  { id: 'w_cls_chair', category: '教室のもの', ja: '椅子', fr: 'une chaise' },
+  { id: 'w_cls_bottle', category: '教室のもの', ja: '水のボトル', fr: 'une bouteille d’eau' },
+  { id: 'w_cls_door', category: '教室のもの', ja: 'ドア', fr: 'une porte' },
+  { id: 'w_cls_window', category: '教室のもの', ja: '窓', fr: 'une fenêtre' },
+
+  // 趣味
+  { id: 'w_hob_films', category: '趣味', ja: '映画を見る', fr: 'regarder des films' },
+  { id: 'w_hob_music', category: '趣味', ja: '音楽を聴く', fr: 'écouter de la musique' },
+  { id: 'w_hob_sport', category: '趣味', ja: 'スポーツをする', fr: 'faire du sport' },
+  { id: 'w_hob_dance', category: '趣味', ja: 'ダンスをする', fr: 'faire de la danse' },
+  { id: 'w_hob_read', category: '趣味', ja: '本を読む', fr: 'lire des livres' },
+  { id: 'w_hob_game', category: '趣味', ja: 'ゲームをする', fr: 'jouer aux jeux vidéo' },
+  { id: 'w_hob_friends', category: '趣味', ja: '友達に会う', fr: 'voir mes amis' },
+  { id: 'w_hob_photo', category: '趣味', ja: '写真を撮る', fr: 'prendre des photos' },
+  { id: 'w_hob_sleep', category: '趣味', ja: '寝る', fr: 'dormir' },
+];
+
+const qaData = [
+  { id: 'q01', ja: 'あなたは日本人ですか？', frQuestion: 'Vous êtes japonais ?', answerFr: 'Oui, je suis japonais.', answerJa: 'はい、私は日本人です。', hint: 'Vous êtes + 国籍 ?' },
+  { id: 'q02', ja: 'あなたはどこの出身ですか？', frQuestion: 'Vous êtes d’où ?', answerFr: 'Je suis de Tokyo.', answerJa: '私は東京出身です。', hint: 'être de + 場所' },
+  { id: 'q03', ja: 'あなたは何歳ですか？', frQuestion: 'Vous avez quel âge ?', answerFr: 'J’ai dix-neuf ans.', answerJa: '私は19歳です。', hint: 'avoir + 年齢' },
+  { id: 'q04', ja: 'あなたは何語を話しますか？', frQuestion: 'Vous parlez quelles langues ?', answerFr: 'Je parle japonais et un peu français.', answerJa: '日本語と少しフランス語を話します。', hint: 'parler + 言語' },
+  { id: 'q05', ja: 'あなたはどこに住んでいますか？', frQuestion: 'Vous habitez où ?', answerFr: 'J’habite à Tokyo.', answerJa: '東京に住んでいます。', hint: 'habiter à + 場所' },
+  { id: 'q06', ja: 'あなたの家の近くには何がありますか？', frQuestion: 'Qu’est-ce qu’il y a près de chez vous ?', answerFr: 'Près de chez moi, il y a une gare.', answerJa: '家の近くに駅があります。', hint: 'il y a = 〜がある' },
+  { id: 'q07', ja: '今日フランス語の授業がありますか？', frQuestion: 'Vous avez un cours de français aujourd’hui ?', answerFr: 'Oui, j’ai un cours de français aujourd’hui.', answerJa: 'はい、今日フランス語の授業があります。', hint: 'avoir un cours = 授業がある' },
+  { id: 'q08', ja: '兄弟姉妹はいますか？', frQuestion: 'Vous avez des frères ou des sœurs ?', answerFr: 'Non, je n’ai pas de frères ni de sœurs.', answerJa: 'いいえ、兄弟姉妹はいません。', hint: 'ne ... pas de = 〜がない' },
+  { id: 'q09', ja: '家に動物／ペットはいますか？', frQuestion: 'Vous avez un animal à la maison ?', answerFr: 'Non, je n’ai pas d’animal.', answerJa: 'いいえ、ペットはいません。', hint: 'animal は母音なので d’animal' },
+  { id: 'q10', ja: 'パソコンを持っていますか？', frQuestion: 'Vous avez un ordinateur ?', answerFr: 'Oui, j’ai un ordinateur et un smartphone.', answerJa: 'はい、パソコンとスマホを持っています。', hint: 'avoir + もの' },
+  { id: 'q11', ja: '週末は何をしますか？', frQuestion: 'Qu’est-ce que vous faites le week-end ?', answerFr: 'Le week-end, je fais de la danse.', answerJa: '週末はダンスをします。', hint: 'faire = する' },
+  { id: 'q12', ja: '日曜日に大学へ行きますか？', frQuestion: 'Vous allez à l’université le dimanche ?', answerFr: 'Non, je ne vais pas à l’université le dimanche.', answerJa: 'いいえ、日曜日は大学へ行きません。', hint: 'aller à = 〜へ行く' },
+  { id: 'q13', ja: '働いていますか？どこで働いていますか？', frQuestion: 'Vous travaillez ? Vous travaillez où ?', answerFr: 'Non, je ne travaille pas.', answerJa: 'いいえ、働いていません。', hint: 'travailler = 働く' },
+  { id: 'q14', ja: 'よく買い物をしますか？', frQuestion: 'Vous faites souvent les courses ?', answerFr: 'Non, je ne fais pas souvent les courses.', answerJa: 'いいえ、あまり買い物をしません。', hint: 'faire les courses = 買い物をする' },
+  { id: 'q15', ja: 'これは何ですか？', frQuestion: 'Qu’est-ce que c’est ?', answerFr: 'C’est un stylo.', answerJa: 'これはペンです。', hint: 'C’est + もの' },
+  { id: 'q16', ja: 'この番号は何ですか？', frQuestion: 'Quel est ce numéro ?', answerFr: 'C’est le numéro vingt-trois.', answerJa: '23番です。', hint: '0〜69の数字' },
+  { id: 'q17', ja: '映画を見るのは好きですか？', frQuestion: 'Vous aimez regarder des films ?', answerFr: 'Oui, j’aime regarder des films et écouter de la musique.', answerJa: 'はい、映画を見ることと音楽を聴くことが好きです。', hint: 'aimer + 動詞の原形' },
+  { id: 'q18', ja: 'スポーツをしますか？クラブに入っていますか？', frQuestion: 'Vous faites du sport ? Vous êtes dans un club ?', answerFr: 'Oui, je fais du sport. Je fais de la danse.', answerJa: 'はい、スポーツをします。ダンスをしています。', hint: 'faire du sport / être dans un club' },
+];
+
+const numberWords = [
+  'zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix',
+  'onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf',
+  'vingt'
+];
+function frenchNumber(n) {
+  if (n <= 20) return numberWords[n];
+  const tens = { 20: 'vingt', 30: 'trente', 40: 'quarante', 50: 'cinquante', 60: 'soixante' };
+  const ten = Math.floor(n / 10) * 10;
+  const one = n % 10;
+  if (one === 0) return tens[ten];
+  if (one === 1) return `${tens[ten]} et un`;
+  return `${tens[ten]}-${numberWords[one]}`;
+}
+
+const $ = (id) => document.getElementById(id);
+const randomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+let activeTab = 'words';
+let wordCategory = 'すべて';
+let wordIndex = 0;
+let wordView = 'fr';
+let wordSwapped = false;
+let answerIndex = 0;
+let questionIndex = 0;
+let currentNumber = 23;
+let currentExam = null;
+let weakItems = JSON.parse(localStorage.getItem('frenchTrainerWeakItems') || '[]');
+let customAnswers = JSON.parse(localStorage.getItem('frenchTrainerCustomAnswers') || '{}');
+
+function saveWeak() { localStorage.setItem('frenchTrainerWeakItems', JSON.stringify(weakItems)); }
+function saveCustomAnswers() { localStorage.setItem('frenchTrainerCustomAnswers', JSON.stringify(customAnswers)); }
+
+function getWeakKey(kind, id) { return `${kind}:${id}`; }
+function hasWeak(kind, id) { return weakItems.some(item => item.key === getWeakKey(kind, id)); }
+function toggleWeak(item) {
+  const key = getWeakKey(item.kind, item.id);
+  const exists = weakItems.some(w => w.key === key);
+  if (exists) weakItems = weakItems.filter(w => w.key !== key);
+  else weakItems.push({ key, ...item, addedAt: Date.now() });
+  saveWeak();
+  renderWeakList();
+}
+function setWeakButton(button, kind, id) {
+  button.textContent = hasWeak(kind, id) ? '苦手解除' : '苦手';
+}
+
+function speak(text, lang = 'fr-FR') {
+  if (!('speechSynthesis' in window)) {
+    alert('このブラウザは音声読み上げに対応していません。');
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = lang;
+  utterance.rate = lang === 'fr-FR' ? 0.82 : 0.95;
+  utterance.pitch = 1;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.lang && v.lang.toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));
+  if (preferred) utterance.voice = preferred;
+  window.speechSynthesis.speak(utterance);
+}
+if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+function filteredWords() {
+  if (wordCategory === 'すべて') return wordData;
+  return wordData.filter(w => w.category === wordCategory);
+}
+
+function setupCategories() {
+  const categories = ['すべて', ...new Set(wordData.map(w => w.category))];
+  $('wordCategories').innerHTML = '';
+  categories.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = `chip ${cat === wordCategory ? 'active' : ''}`;
+    btn.textContent = cat;
+    btn.addEventListener('click', () => {
+      wordCategory = cat;
+      wordIndex = 0;
+      setupCategories();
+      renderWord();
+    });
+    $('wordCategories').appendChild(btn);
+  });
+}
+
+function renderWord() {
+  const words = filteredWords();
+  if (!words.length) return;
+  wordIndex = Math.max(0, Math.min(wordIndex, words.length - 1));
+  const item = words[wordIndex];
+  $('wordMeta').textContent = `${item.category}・${wordIndex + 1} / ${words.length}`;
+
+  const primaryLang = wordSwapped ? (wordView === 'fr' ? 'ja' : 'fr') : wordView;
+  if (wordView === 'both') {
+    const top = wordSwapped ? item.ja : item.fr;
+    const bottom = wordSwapped ? item.fr : item.ja;
+    $('wordPrimary').textContent = top;
+    $('wordSecondary').textContent = bottom;
+    $('wordSecondary').classList.remove('hidden');
+    $('wordRevealBtn').textContent = '片面に戻す';
+  } else {
+    $('wordPrimary').textContent = primaryLang === 'fr' ? item.fr : item.ja;
+    $('wordSecondary').textContent = primaryLang === 'fr' ? item.ja : item.fr;
+    $('wordSecondary').classList.add('hidden');
+    $('wordRevealBtn').textContent = '答えを見る';
+  }
+  setWeakButton($('wordWeakBtn'), 'word', item.id);
+}
+
+function revealWord() {
+  if (wordView === 'both') {
+    wordView = 'fr';
+    document.querySelectorAll('[data-word-view]').forEach(b => b.classList.toggle('active', b.dataset.wordView === 'fr'));
+  } else {
+    $('wordSecondary').classList.toggle('hidden');
+  }
+}
+
+function currentAnswer() {
+  const q = qaData[answerIndex];
+  return customAnswers[q.id] || q.answerFr;
+}
+function renderAnswer() {
+  const q = qaData[answerIndex];
+  const hide = $('hideFrQuestionToggle').checked;
+  $('answerCount').textContent = `${answerIndex + 1} / ${qaData.length}`;
+  $('answerQuestionFr').textContent = hide ? '🔊 質問を聞く' : q.frQuestion;
+  $('answerQuestionJa').textContent = hide ? '文字は隠れています。音声を聞いて答えてください。' : q.ja;
+  $('answerFr').textContent = currentAnswer();
+  $('answerJa').textContent = q.answerJa;
+  $('answerBox').classList.add('hidden');
+  $('customAnswerInput').value = currentAnswer();
+  setWeakButton($('answerWeakBtn'), 'answer', q.id);
+}
+function renderQuestion() {
+  const q = qaData[questionIndex];
+  $('questionCount').textContent = `${questionIndex + 1} / ${qaData.length}`;
+  $('questionJa').textContent = q.ja;
+  $('questionFr').textContent = q.frQuestion;
+  $('questionHint').textContent = q.hint;
+  $('questionAnswerBox').classList.add('hidden');
+  setWeakButton($('questionWeakBtn'), 'question', q.id);
+}
+function renderNumber() {
+  $('numberPrompt').textContent = currentNumber;
+  $('numberFr').textContent = frenchNumber(currentNumber);
+  $('numberAnswerBox').classList.add('hidden');
+}
+
+function makeExamItem() {
+  const type = ['answer', 'question', 'word', 'number'][randomInt(0, 3)];
+  if (type === 'answer') {
+    const q = qaData[randomInt(0, qaData.length - 1)];
+    return {
+      kind: 'answer', id: q.id, label: '前半：聞いて答える',
+      prompt: q.frQuestion,
+      hiddenPrompt: '🔊 質問を聞く',
+      instruction: 'フランス語の質問に、フランス語で答える。',
+      answerMain: customAnswers[q.id] || q.answerFr,
+      answerSub: `${q.frQuestion}｜${q.ja}`,
+      speakText: q.frQuestion,
+    };
+  }
+  if (type === 'question') {
+    const q = qaData[randomInt(0, qaData.length - 1)];
+    return {
+      kind: 'question', id: q.id, label: '後半：日本語→フランス語質問',
+      prompt: q.ja,
+      hiddenPrompt: q.ja,
+      instruction: '日本語の質問をフランス語の質問文に直す。',
+      answerMain: q.frQuestion,
+      answerSub: q.hint,
+      speakText: q.frQuestion,
+    };
+  }
+  if (type === 'word') {
+    const w = wordData[randomInt(0, wordData.length - 1)];
+    const showFr = Math.random() > 0.5;
+    return {
+      kind: 'word', id: w.id, label: '単語：片面チェック',
+      prompt: showFr ? w.fr : w.ja,
+      hiddenPrompt: showFr ? w.fr : w.ja,
+      instruction: showFr ? 'フランス語から日本語を言う。' : '日本語からフランス語を言う。',
+      answerMain: showFr ? w.ja : w.fr,
+      answerSub: w.category,
+      speakText: w.fr,
+    };
+  }
+  const n = randomInt(0, 69);
+  return {
+    kind: 'number', id: `num_${n}`, label: '数字：0〜69',
+    prompt: String(n),
+    hiddenPrompt: '🔊 数字を聞く / または表示された数字を読む',
+    instruction: 'フランス語で数字を言う。',
+    answerMain: frenchNumber(n),
+    answerSub: `C’est le numéro ${frenchNumber(n)}.`,
+    speakText: frenchNumber(n),
+  };
+}
+function renderExam(newItem = false) {
+  if (newItem || !currentExam) currentExam = makeExamItem();
+  const hide = $('examHideTextToggle').checked;
+  $('examModeLabel').textContent = currentExam.label;
+  $('examPrompt').textContent = hide ? currentExam.hiddenPrompt : currentExam.prompt;
+  $('examInstruction').textContent = currentExam.instruction;
+  $('examAnswerMain').textContent = currentExam.answerMain;
+  $('examAnswerSub').textContent = currentExam.answerSub;
+  $('examAnswerBox').classList.add('hidden');
+  setWeakButton($('examWeakBtn'), currentExam.kind, currentExam.id);
+}
+
+function renderWeakList() {
+  const list = $('weakList');
+  if (!list) return;
+  list.innerHTML = '';
+  if (!weakItems.length) {
+    list.innerHTML = '<div class="empty-state">まだ苦手リストは空です。各モードで「苦手」を押すとここに追加されます。</div>';
+    return;
+  }
+  weakItems.slice().reverse().forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'weak-item';
+    div.innerHTML = `
+      <div class="kind">${item.label || item.kind}</div>
+      <div class="main">${item.main}</div>
+      <div class="sub">${item.sub || ''}</div>
+      <div class="card-actions" style="margin-top:12px">
+        ${item.speakText ? '<button class="speak">🔊</button>' : ''}
+        <button class="remove">解除</button>
+      </div>
+    `;
+    const speakBtn = div.querySelector('.speak');
+    if (speakBtn) speakBtn.addEventListener('click', () => speak(item.speakText, 'fr-FR'));
+    div.querySelector('.remove').addEventListener('click', () => {
+      weakItems = weakItems.filter(w => w.key !== item.key);
+      saveWeak();
+      renderWeakList();
+      renderWord(); renderAnswer(); renderQuestion(); renderExam(false);
+    });
+    list.appendChild(div);
+  });
+}
+
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(panel => panel.classList.remove('active'));
+  $(`${tab}Panel`).classList.add('active');
+  if (tab === 'weak') renderWeakList();
+}
+
+document.querySelectorAll('.tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+document.querySelectorAll('[data-word-view]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    wordView = btn.dataset.wordView;
+    document.querySelectorAll('[data-word-view]').forEach(b => b.classList.toggle('active', b === btn));
+    renderWord();
+  });
+});
+$('swapWordOrderBtn').addEventListener('click', () => { wordSwapped = !wordSwapped; renderWord(); });
+$('wordRevealBtn').addEventListener('click', revealWord);
+$('wordSpeakBtn').addEventListener('click', () => speak(filteredWords()[wordIndex].fr, 'fr-FR'));
+$('wordNextBtn').addEventListener('click', () => { wordIndex = (wordIndex + 1) % filteredWords().length; renderWord(); });
+$('wordRandomBtn').addEventListener('click', () => { wordIndex = randomInt(0, filteredWords().length - 1); renderWord(); });
+$('wordWeakBtn').addEventListener('click', () => {
+  const w = filteredWords()[wordIndex];
+  toggleWeak({ kind: 'word', id: w.id, label: `単語：${w.category}`, main: w.fr, sub: w.ja, speakText: w.fr });
+  renderWord();
+});
+
+$('hideFrQuestionToggle').addEventListener('change', renderAnswer);
+$('answerSpeakQuestionBtn').addEventListener('click', () => speak(qaData[answerIndex].frQuestion, 'fr-FR'));
+$('answerSpeakAnswerBtn').addEventListener('click', () => speak(currentAnswer(), 'fr-FR'));
+$('answerRevealBtn').addEventListener('click', () => $('answerBox').classList.toggle('hidden'));
+$('answerPrevBtn').addEventListener('click', () => { answerIndex = (answerIndex - 1 + qaData.length) % qaData.length; renderAnswer(); });
+$('answerNextBtn').addEventListener('click', () => { answerIndex = (answerIndex + 1) % qaData.length; renderAnswer(); });
+$('answerRandomBtn').addEventListener('click', () => { answerIndex = randomInt(0, qaData.length - 1); renderAnswer(); });
+$('answerWeakBtn').addEventListener('click', () => {
+  const q = qaData[answerIndex];
+  toggleWeak({ kind: 'answer', id: q.id, label: '前半', main: q.frQuestion, sub: currentAnswer(), speakText: q.frQuestion });
+  renderAnswer();
+});
+$('saveCustomAnswerBtn').addEventListener('click', () => {
+  const q = qaData[answerIndex];
+  customAnswers[q.id] = $('customAnswerInput').value.trim() || q.answerFr;
+  saveCustomAnswers();
+  renderAnswer();
+  $('answerBox').classList.remove('hidden');
+});
+
+$('questionSpeakBtn').addEventListener('click', () => speak(qaData[questionIndex].frQuestion, 'fr-FR'));
+$('questionRevealBtn').addEventListener('click', () => $('questionAnswerBox').classList.toggle('hidden'));
+$('questionPrevBtn').addEventListener('click', () => { questionIndex = (questionIndex - 1 + qaData.length) % qaData.length; renderQuestion(); });
+$('questionNextBtn').addEventListener('click', () => { questionIndex = (questionIndex + 1) % qaData.length; renderQuestion(); });
+$('questionRandomBtn').addEventListener('click', () => { questionIndex = randomInt(0, qaData.length - 1); renderQuestion(); });
+$('questionWeakBtn').addEventListener('click', () => {
+  const q = qaData[questionIndex];
+  toggleWeak({ kind: 'question', id: q.id, label: '後半', main: q.ja, sub: q.frQuestion, speakText: q.frQuestion });
+  renderQuestion();
+});
+
+$('numberSpeakBtn').addEventListener('click', () => speak(frenchNumber(currentNumber), 'fr-FR'));
+$('numberRevealBtn').addEventListener('click', () => $('numberAnswerBox').classList.toggle('hidden'));
+$('numberNewBtn').addEventListener('click', () => {
+  let min = Math.max(0, Math.min(69, Number($('numMin').value || 0)));
+  let max = Math.max(0, Math.min(69, Number($('numMax').value || 69)));
+  if (min > max) [min, max] = [max, min];
+  currentNumber = randomInt(min, max);
+  renderNumber();
+});
+
+$('examHideTextToggle').addEventListener('change', () => renderExam(false));
+$('examSpeakBtn').addEventListener('click', () => speak(currentExam.speakText, 'fr-FR'));
+$('examRevealBtn').addEventListener('click', () => $('examAnswerBox').classList.toggle('hidden'));
+$('examNextBtn').addEventListener('click', () => renderExam(true));
+$('examWeakBtn').addEventListener('click', () => {
+  toggleWeak({ kind: currentExam.kind, id: currentExam.id, label: currentExam.label, main: currentExam.prompt, sub: currentExam.answerMain, speakText: currentExam.speakText });
+  renderExam(false);
+});
+
+$('resetWeakBtn').addEventListener('click', () => {
+  if (confirm('苦手リストをすべて削除しますか？')) {
+    weakItems = [];
+    saveWeak();
+    renderWeakList(); renderWord(); renderAnswer(); renderQuestion(); renderExam(false);
+  }
+});
+
+setupCategories();
+renderWord();
+renderAnswer();
+renderQuestion();
+renderNumber();
+renderExam(true);
+renderWeakList();
+
+  </script>
 </body>
 </html>
